@@ -1,0 +1,18 @@
+# Kula i hålet — meningarna appen säger. En mening per rad, exakt som i app.js.
+Dra kulan mot hålet och släpp!
+Nu blir det längre till hålet!
+En sten ligger i vägen!
+Snart är hålet längst bort i gläntan!
+Ett!
+Två!
+Tre!
+Fyra!
+Fem!
+Sex!
+Oj, den rullade förbi! Prova igen.
+Nästan! Svep längre.
+Nästan! Prova igen.
+Sikta mot hålet!
+Alla kulorna är i hålet! Bra!
+Alla kulorna är i hålet igen! Bra!
+Nu får du skjuta hur många kulor du vill!

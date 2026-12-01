@@ -1,0 +1,16 @@
+{
+  "name": "Kula i hålet",
+  "short_name": "Kula i hålet",
+  "description": "Dra kulan mot hålet och släpp — svep lika långt som avståndet, och rösten räknar kulorna i hålet. En klassisk kul-lek för barn 4–7 år.",
+  "lang": "sv",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#a8a08a",
+  "theme_color": "#a8a08a",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
