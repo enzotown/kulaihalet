@@ -8,6 +8,12 @@
    sjustenar (samma skjuta-och-släpp-handgrepp), banan från kulan i backen. */
 'use strict';
 
+/* Skolappar's snippet (kotten.js from skolappar.org): rounds for a teacher's class mode.
+   A round is one of the four rounds; its result is the share of its marbles that went in
+   at the first shot. The free shooting at the party sends nothing. */
+const report = (name, value) => window.skolappar?.event(name, value);
+let forstaSkottet = 0;
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -205,6 +211,8 @@ function nyRunda(idx) {
   G.stenar = stenPlatser(G.cfg.stenar);
   layout();
   nyKula();
+  forstaSkottet = 0;
+  report('round_start');
   const ms = ['Dra kulan mot hålet och släpp!', 'Nu blir det längre till hålet!',
               'En sten ligger i vägen!', 'Snart är hålet längst bort i gläntan!'][idx];
   meddela(ms, 4);
@@ -271,6 +279,7 @@ function domStopp() {
   }
   G.miss++;
   if (G.miss >= 2) G.hint = true;
+  if (G.mode === 'spel') report('hint');
   if (G.hoppade) {
     meddela('Oj, den rullade förbi! Prova igen.', 2.8);
     say('Oj, den rullade förbi! Prova igen.');
@@ -296,6 +305,7 @@ function iHalet() {
   G.kulaDold = true;
   G.inneh++;
   G.inne.push({ n: G.inneh - 1 });
+  if (G.miss === 0) forstaSkottet++;
   pling();
   say(ORD[Math.min(G.inneh, ORD.length) - 1]);
   G.pop.push({ x: G.hole.x, y: G.hole.y - G.hole.r * 0.2, t: 0.5 });
@@ -317,6 +327,7 @@ function allaInne() {
     return;
   }
   G.stars = Math.min(RUNDOR, G.stars + 1);
+  report('round_done', Math.round(100 * forstaSkottet / G.antal));
   meddela('Alla kulorna är i hålet! Bra!', 3);
   say('Alla kulorna är i hålet! Bra!');
   schedule(() => {
@@ -421,6 +432,7 @@ function update(dt) {
     G.vanta += dt;
     if (G.vanta > VANTAT && !G.hint) {
       G.hint = true;
+      if (G.mode === 'spel') report('hint');
       meddela('Sikta mot hålet!', 2.6);
       say('Sikta mot hålet!');
     }
